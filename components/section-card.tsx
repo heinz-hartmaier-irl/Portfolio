@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type SectionCardProps = {
   children: React.ReactNode;
@@ -8,16 +8,18 @@ type SectionCardProps = {
 };
 
 export function SectionCard({ children, className = "" }: SectionCardProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
+    <motion.section
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      className={`glass-border rounded-lg p-5 shadow-glow ${className}`}
+      whileHover={reduceMotion ? undefined : { y: -3 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className={`glass-border rounded-2xl p-5 sm:p-6 ${className}`}
     >
       {children}
-    </motion.div>
+    </motion.section>
   );
 }

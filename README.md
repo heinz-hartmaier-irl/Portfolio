@@ -1,37 +1,50 @@
-# Portfolio Bento interactif
+# Portfolio créatif — Next.js
 
-Portfolio personnel en Next.js, TypeScript, TailwindCSS et Framer Motion.
+Portfolio personnel construit avec Next.js, React, TypeScript, Tailwind CSS et Framer Motion. L'accueil utilise une direction éditoriale / studio créatif ; les pages internes partagent la même palette, les mêmes composants et la même navigation.
 
-## Fonctionnalités
+## Prérequis
 
-- Accueil en Bento Grid avec cartes de tailles variées.
-- Réorganisation aléatoire à chaque rechargement.
-- Mode `Composer` pour déplacer les cartes par drag and drop.
-- Pages dédiées : à propos, projets, projet dynamique, compétences, expériences, formation, CV, contact.
-- Lecteur audio discret prêt pour des musiques locales.
-- Zone prévue pour intégrer une build Unity WebGL.
-- Données centralisées dans `lib/content.ts`.
+- Node.js 20.9 ou supérieur (Node.js 22 LTS recommandé pour le CI)
+- npm
 
-## Installation
+## Installation locale
 
-```bash
-npm install
-npm run dev
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Le site sera disponible sur `http://localhost:3000`.
+Le site est disponible sur `http://localhost:3000`.
 
-## Personnalisation
+## Vérification avant déploiement
 
-- Modifier le profil, les projets, compétences et expériences dans `lib/content.ts`.
-- Le CV est servi par `/api/cv` et téléchargé via `/api/download-cv`.
-- Ajouter les musiques dans `public/music/` avec les noms configurés dans `lib/content.ts`.
-- Pour Unity, exporter le jeu en WebGL puis placer la build dans `public/unity/jeu-unity`.
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run build
+```
+
+## Organisation du contenu
+
+- `lib/content.ts` contient les données principales en français (profil, projets, compétences et chronologie).
+- `lib/site-content.ts` assemble ces données et fournit les libellés / contenus traduits en anglais ainsi que la navigation localisée.
+- `lib/locale.ts` et `lib/server-locale.ts` gèrent la langue choisie via le cookie `portfolio-locale`.
+- La navigation principale, y compris le menu mobile, donne accès aux projets, aux créations graphiques, au profil, aux compétences, aux expériences, au CV et au contact.
+
+Pour éviter les divergences, ne duplique pas une seconde version française dans `lib/site-content.ts` : importe les données depuis `lib/content.ts` et réserve ce fichier à la couche de traduction anglaise.
+
+## Contact
+
+Le formulaire ouvre l'application de messagerie par défaut avec un email prérempli. Le visiteur doit encore cliquer sur Envoyer dans son application. Il n'y a pas de serveur mail ni d'envoi automatique côté site.
+
+## URL publique, sitemap et robots
+
+La valeur `NEXT_PUBLIC_SITE_URL` alimente les métadonnées du site, `sitemap.xml` et `robots.txt`. Copie `.env.example` vers `.env.local` et renseigne l'adresse exacte du domaine réellement utilisé en production. Sans valeur, le projet retombe sur `http://localhost:3000`, adapté au développement local mais pas à l'indexation du site déployé.
+
+## CV
+
+Les routes `/api/cv` et `/api/download-cv` servent `public/cv.pdf` lorsqu'il existe. Si ce fichier est absent, elles génèrent un PDF depuis le contenu du site. Le générateur gère maintenant plusieurs pages.
 
 ## Déploiement
 
-Le projet est prêt pour Vercel :
-
-1. pousser le code sur GitHub ;
-2. importer le dépôt dans Vercel ;
-3. lancer le déploiement avec les commandes Next.js par défaut.
+Le projet peut être déployé sur Vercel avec les commandes Next.js habituelles. La GitHub Action `.github/workflows/ci.yml` vérifie le typage, ESLint et le build sur les pull requests et les pushs vers `main`.
