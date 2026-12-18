@@ -1,15 +1,16 @@
 import { CreationsGallery } from "./creations-gallery";
-import { creationItems, pickCreations } from "@/lib/creations";
+import { creationItems } from "@/lib/creations";
 import { getServerLocale } from "@/lib/server-locale";
 
 export const metadata = {
   title: "Créations",
-  description: "Galerie bento de créations graphiques, audio-visuelles et projets publiés sur les réseaux."
+  description: "Galerie de créations graphiques, audiovisuelles et de contenus publiés."
 };
 
 export default async function CreationsPage() {
   const locale = await getServerLocale();
-  const featuredCreations = pickCreations(creationItems, 4);
+  // Keep the featured artwork stable instead of changing randomly at every render.
+  const featuredCreations = creationItems.slice(0, 1);
 
   return <CreationsGallery locale={locale} creations={creationItems} featuredCreations={featuredCreations} />;
 }

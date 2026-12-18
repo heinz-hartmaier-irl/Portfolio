@@ -1,5 +1,4 @@
 import {
-  BookOpen,
   BriefcaseBusiness,
   Code2,
   Download,
@@ -123,19 +122,19 @@ export const bentoItems = [
 export const projects: PortfolioProject[] = [
   {
     slug: "portfolio-bento",
-    title: "Portfolio Bento interactif",
-    summary: "Portfolio Next.js organisé comme un hub de navigation en Bento Grid.",
+    title: "Portfolio créatif interactif",
+    summary: "Un portfolio créatif mêlant développement web, création visuelle et expériences interactives.",
     description:
       "Conception d'une interface personnelle interactive, responsive et maintenable avec contenu centralisé, animations sobres et pages dédiées.",
     technologies: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
     challenges: [
-      "Créer une grille aléatoire qui reste lisible",
-      "Conserver de bonnes performances malgré les interactions",
-      "Prévoir des contenus faciles à mettre à jour"
+      "Créer une expérience visuelle claire et responsive",
+      "Intégrer des interactions légères sans nuire aux performances",
+      "Garder des contenus de projets faciles à maintenir"
     ],
-    results: ["Navigation claire", "Base déployable sur Vercel", "Architecture évolutive"],
-    github: "https://portfolio-heinz-hartmaier.vercel.app/",
-    demo: "/",
+    results: ["Identité créative cohérente", "Pages de projets dédiées", "Base Next.js évolutive"],
+    github: "https://github.com/heinz-hartmaier-irl/Portfolio",
+    demo: "",
     image: "/project-placeholder.svg",
     category: "web" as ProjectCategory
   },
@@ -152,8 +151,8 @@ export const projects: PortfolioProject[] = [
       "Améliorer la lisibilité mobile"
     ],
     results: ["Carte interactive", "Filtres dynamiques", "Interface utilisable sur tablette"],
-    github: "https://lavitibeaune.com/mobile",
-    demo: "#",
+    github: "",
+    demo: "https://lavitibeaune.com/mobile",
     image: "/assets/projects/carte/figma.png",
     gallery: [
       {
@@ -189,8 +188,8 @@ export const projects: PortfolioProject[] = [
       "Presenter le gameplay avec une capture claire"
     ],
     results: ["Prototype jouable", "Interface integree", "Projet documente avec captures"],
-    github: "https://github.com/",
-    demo: "#",
+    github: "",
+    demo: "",
     image: "/assets/projects/unity/screenshot.png",
     gallery: [
       {
@@ -257,12 +256,3 @@ export const timeline = [
   }
 ];
 
-export const navigation = [
-  { href: "/about", label: "À propos", icon: UserRound },
-  { href: "/projects", label: "Projets", icon: PanelsTopLeft },
-  { href: "/skills", label: "Compétences", icon: Code2 },
-  { href: "/experience", label: "Expériences", icon: BriefcaseBusiness },
-  { href: "/education", label: "Formation", icon: BookOpen },
-  { href: "/cv", label: "CV", icon: Download },
-  { href: "/contact", label: "Contact", icon: Mail }
-];

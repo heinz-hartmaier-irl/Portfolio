@@ -4,231 +4,313 @@ import { creationAssetUrl } from "@/lib/creation-assets";
 export type CreationCategory = "graphique" | "audiovisuel" | "reseaux";
 export type CreationKind = "image" | "video" | "document" | "external";
 export type CreationSize = "sm" | "md" | "wide" | "lg";
-export type CreationIconKey =
-  | "palette"
-  | "sparkles"
-  | "image"
-  | "playSquare"
-  | "film"
-  | "clapperboard"
-  | "share2";
+export type CreationIconKey = "palette" | "sparkles" | "image" | "playSquare" | "film" | "clapperboard" | "share2";
 
 export type CreationItem = {
   slug: string;
   title: string;
   summary: string;
   description: string;
+  english?: {
+    title: string;
+    summary: string;
+    description: string;
+  };
   category: CreationCategory;
   kind: CreationKind;
   source: string;
-  accent: BentoAccent;
+  /** Optional real thumbnail. Videos/documents without one get a designed fallback. */
+  thumbnail?: string;
   size: CreationSize;
+  accent: BentoAccent;
   iconKey: CreationIconKey;
   href?: string;
   gallery?: {
     src: string;
     alt: string;
+    altEn?: string;
   }[];
 };
 
 export const creationItems: CreationItem[] = [
   {
     slug: "spiderverse-illustration",
-    title: "Illustration Spiderverse",
-    summary: "Illustration graphique inspirée d'un univers de super-héros.",
-    description: "Composition visuelle servant à travailler l'atmosphère, les couleurs et la lecture finale.",
+    title: "Illustration Spider-Verse",
+    summary: "Une illustration inspirée de l'univers Spider-Verse.",
+    description: "Cette illustration explore les couleurs, les contrastes et l'énergie visuelle de cet univers.",
+    english: {
+      title: "Spider-Verse illustration",
+      summary: "An illustration inspired by the Spider-Verse universe.",
+      description: "This illustration explores the colours, contrasts and visual energy of that universe."
+    },
     category: "graphique",
     kind: "image",
     source: creationAssetUrl("graphic/illustration_spiderverse.png"),
-    accent: "gold",
     size: "lg",
+    accent: "gold",
     iconKey: "image"
   },
   {
     slug: "coffee-shop",
-    title: "Coffee shop",
-    summary: "Maquette visuelle pour un univers de café.",
-    description: "Rendu exploratoire utilisé pour vérifier une ambiance, une hiérarchie et une direction graphique.",
+    title: "Concept visuel — Coffee Shop",
+    summary: "Une proposition graphique autour de l'univers d'un coffee shop.",
+    description: "Un exercice de direction visuelle autour de l'ambiance, des couleurs et de la mise en page.",
+    english: {
+      title: "Coffee shop visual concept",
+      summary: "A visual concept built around a coffee shop identity.",
+      description: "A visual direction exercise exploring atmosphere, colour and layout."
+    },
     category: "graphique",
     kind: "image",
     source: creationAssetUrl("graphic/coffe_shop.png"),
-    accent: "rose",
     size: "md",
+    accent: "rose",
     iconKey: "palette"
   },
   {
     slug: "vergil-brutalism",
-    title: "Vergil brutalism",
-    summary: "Axe esthétique plus contrasté et brut.",
-    description: "Pièce visuelle orientée composition forte, typographie et contraste.",
+    title: "Étude graphique — Vergil",
+    summary: "Une composition graphique inspirée par l'univers de Vergil.",
+    description: "Un travail plus contrasté, construit autour des formes et de la typographie.",
+    english: {
+      title: "Vergil graphic study",
+      summary: "A graphic composition inspired by Vergil.",
+      description: "A more contrasted piece built around shapes and typography."
+    },
     category: "graphique",
     kind: "image",
     source: creationAssetUrl("graphic/Vergil brutalism.jpg"),
-    accent: "orange",
     size: "wide",
+    accent: "orange",
     iconKey: "sparkles"
   },
   {
     slug: "publicite-alone",
-    title: "Publicité Alone",
-    summary: "Création publicitaire au format PDF.",
-    description: "Pièce consultable en lecture, pensée comme support de communication.",
+    title: "Publicité — Alone",
+    summary: "Une création publicitaire conçue pour le projet Alone.",
+    description: "Le document présente la mise en page et le traitement visuel de cette proposition.",
+    english: {
+      title: "Alone — advertising concept",
+      summary: "An advertising piece created for the Alone project.",
+      description: "The document shows the layout and visual treatment developed for this concept."
+    },
     category: "graphique",
     kind: "document",
     source: creationAssetUrl("graphic/Publicité Alone.pdf"),
-    accent: "gold",
     size: "md",
+    accent: "gold",
     iconKey: "playSquare"
   },
   {
     slug: "publicite-discovery",
-    title: "Publicité Discovery",
-    summary: "Support de communication mis en page.",
-    description: "Variante publicitaire avec un traitement éditorial propre et exploitable.",
+    title: "Publicité — Discovery",
+    summary: "Une proposition publicitaire autour du thème Discovery.",
+    description: "Un support de communication présenté sous forme de document PDF.",
+    english: {
+      title: "Discovery — advertising concept",
+      summary: "An advertising concept built around the Discovery theme.",
+      description: "A communication piece presented as a PDF document."
+    },
     category: "graphique",
     kind: "document",
     source: creationAssetUrl("graphic/Publicité Discovery.pdf"),
-    accent: "rose",
     size: "md",
+    accent: "rose",
     iconKey: "playSquare"
   },
   {
     slug: "publicite-lost",
-    title: "Publicité Lost",
-    summary: "Composition publicitaire plus narrative.",
-    description: "Mise en page axée sur l'ambiance et la structure de lecture.",
+    title: "Publicité — Lost",
+    summary: "Une création publicitaire pour le projet Lost.",
+    description: "Une autre proposition de la série, avec son propre univers visuel.",
+    english: {
+      title: "Lost — advertising concept",
+      summary: "An advertising piece created for the Lost project.",
+      description: "Another concept from the series, with its own visual direction."
+    },
     category: "graphique",
     kind: "document",
     source: creationAssetUrl("graphic/Publicité Lost.pdf"),
-    accent: "orange",
     size: "wide",
+    accent: "orange",
     iconKey: "playSquare"
   },
   {
     slug: "publicite-up",
-    title: "Publicité Up",
-    summary: "Dernière variante de la série publicitaire.",
-    description: "Déclinaison publicitaire gardant une série homogène avec une intention visuelle distincte.",
+    title: "Publicité — Up",
+    summary: "Une création publicitaire pour le projet Up.",
+    description: "Cette déclinaison complète la série de propositions publicitaires.",
+    english: {
+      title: "Up — advertising concept",
+      summary: "An advertising piece created for the Up project.",
+      description: "This variation completes the series of advertising concepts."
+    },
     category: "graphique",
     kind: "document",
     source: creationAssetUrl("graphic/Publicité Up.pdf"),
-    accent: "gold",
     size: "sm",
+    accent: "gold",
     iconKey: "playSquare"
   },
   {
     slug: "rig",
-    title: "Rig",
-    summary: "Maquette graphique de travail.",
-    description: "Visuel local pour itérer sur les formes, la composition et la lecture générale.",
+    title: "Composition graphique — Rig",
+    summary: "Une étude visuelle autour de la composition.",
+    description: "Une maquette de travail pour explorer les formes et leur organisation.",
+    english: {
+      title: "Rig — graphic composition",
+      summary: "A visual study focused on composition.",
+      description: "A working mock-up used to explore shapes and their arrangement."
+    },
     category: "graphique",
     kind: "image",
     source: creationAssetUrl("graphic/Rig.png"),
-    accent: "orange",
     size: "sm",
+    accent: "orange",
     iconKey: "image"
   },
   {
     slug: "modelisation-flamme",
-    title: "Modélisation flamme",
-    summary: "Projet audio-visuel centré sur une animation vidéo.",
-    description: "Lecture directe d'une animation vidéo séparée des autres captures de clip.",
+    title: "Modélisation et animation d'une flamme",
+    summary: "Une expérimentation 3D autour d'une flamme.",
+    description: "La vidéo présente le résultat de la modélisation et de l'animation.",
+    english: {
+      title: "Flame modelling and animation",
+      summary: "A 3D experiment centred on a flame.",
+      description: "The video shows the result of the modelling and animation work."
+    },
     category: "audiovisuel",
     kind: "video",
     source: creationAssetUrl("audiovisuel/modelisation_flamme.mp4"),
-    accent: "gold",
+    thumbnail: "/assets/creations/modelisation-flamme-poster.svg",
     size: "lg",
+    accent: "gold",
     iconKey: "film"
   },
   {
     slug: "clip-musical-montage",
-    title: "Captures de montage clip",
-    summary: "Série de captures issues d'un montage de clip.",
-    description: "Captures d'écran d'un clip musical monté pour présenter le rythme, les coupes et l'ambiance visuelle.",
+    title: "Montage d'un clip musical",
+    summary: "Quelques images du montage du clip musical.",
+    description: "Ces captures donnent un aperçu du travail de montage et de l'ambiance visuelle du clip.",
+    english: {
+      title: "Music video editing",
+      summary: "A few stills from the music video editing process.",
+      description: "These images give a glimpse of the edit and the visual atmosphere of the clip."
+    },
     category: "audiovisuel",
     kind: "image",
     source: creationAssetUrl("audiovisuel/Montage clip video.png"),
-    accent: "gold",
     size: "lg",
+    accent: "gold",
     iconKey: "film",
     gallery: [
       {
         src: creationAssetUrl("audiovisuel/Montage clip video.png"),
-        alt: "Capture 1 du montage du clip musical"
+        alt: "Une image du montage du clip musical.",
+        altEn: "A still from the music video edit."
       },
       {
         src: creationAssetUrl("audiovisuel/Montage clip video 2.png"),
-        alt: "Capture 2 du montage du clip musical"
+        alt: "Une autre étape du montage.",
+        altEn: "Another stage of the editing process."
       },
       {
         src: creationAssetUrl("audiovisuel/Montage clip video 3.png"),
-        alt: "Capture 3 du montage du clip musical"
+        alt: "Un aperçu supplémentaire du montage.",
+        altEn: "Another glimpse of the edit."
       }
     ]
   },
   {
     slug: "youtube-mn1u0vu42f4",
-    title: "YouTube - publication 1",
-    summary: "Publication vidéo sur YouTube.",
-    description: "Lien public intégré au portfolio pour montrer une diffusion externe.",
+    title: "Publication YouTube 01",
+    summary: "Une vidéo publiée sur YouTube.",
+    description: "Retrouver la publication originale sur YouTube.",
+    english: {
+      title: "YouTube publication 01",
+      summary: "A video published on YouTube.",
+      description: "Open the original publication on YouTube."
+    },
     category: "reseaux",
     kind: "external",
     source: "https://youtu.be/Mn1u0Vu42F4?si=ehNHpZkvZ_0KSex0",
+    thumbnail: "https://i.ytimg.com/vi/Mn1u0Vu42F4/hqdefault.jpg",
     href: "https://youtu.be/Mn1u0Vu42F4?si=ehNHpZkvZ_0KSex0",
-    accent: "gold",
     size: "md",
+    accent: "gold",
     iconKey: "share2"
   },
   {
     slug: "youtube-ho01sauatk",
-    title: "YouTube - publication 2",
-    summary: "Deuxième publication vidéo sur YouTube.",
-    description: "Publication externe supplémentaire pour documenter une autre contribution.",
+    title: "Publication YouTube 02",
+    summary: "Une deuxième vidéo publiée sur YouTube.",
+    description: "Retrouver cette publication directement sur YouTube.",
+    english: {
+      title: "YouTube publication 02",
+      summary: "A second video published on YouTube.",
+      description: "Open this publication directly on YouTube."
+    },
     category: "reseaux",
     kind: "external",
     source: "https://youtu.be/hO01SauATKk?si=3-ZHKL9XUUmRjHNH",
+    thumbnail: "https://i.ytimg.com/vi/hO01SauATKk/hqdefault.jpg",
     href: "https://youtu.be/hO01SauATKk?si=3-ZHKL9XUUmRjHNH",
-    accent: "orange",
     size: "md",
+    accent: "orange",
     iconKey: "share2"
   },
   {
     slug: "tiktok-7307012401470131457",
-    title: "TikTok - publication 1",
-    summary: "Vidéo publiée sur le compte ESNC.",
-    description: "Premier lien TikTok intégré dans la section des projets publiés sur les réseaux.",
+    title: "Publication TikTok 01",
+    summary: "Une vidéo publiée sur TikTok.",
+    description: "Retrouver la publication originale sur TikTok.",
+    english: {
+      title: "TikTok publication 01",
+      summary: "A video published on TikTok.",
+      description: "Open the original publication on TikTok."
+    },
     category: "reseaux",
     kind: "external",
     source: "https://www.tiktok.com/@esnc_official/video/7307012401470131457?is_from_webapp=1&sender_device=pc",
     href: "https://www.tiktok.com/@esnc_official/video/7307012401470131457?is_from_webapp=1&sender_device=pc",
-    accent: "rose",
     size: "sm",
+    accent: "rose",
     iconKey: "share2"
   },
   {
     slug: "tiktok-7308509891302264066",
-    title: "TikTok - publication 2",
-    summary: "Autre contenu court diffusé sur TikTok.",
-    description: "Autre publication externe pour compléter la partie réseaux.",
+    title: "Publication TikTok 02",
+    summary: "Une autre vidéo publiée sur TikTok.",
+    description: "Retrouver cette publication directement sur TikTok.",
+    english: {
+      title: "TikTok publication 02",
+      summary: "Another video published on TikTok.",
+      description: "Open this publication directly on TikTok."
+    },
     category: "reseaux",
     kind: "external",
     source: "https://www.tiktok.com/@esnc_official/video/7308509891302264066?is_from_webapp=1&sender_device=pc",
     href: "https://www.tiktok.com/@esnc_official/video/7308509891302264066?is_from_webapp=1&sender_device=pc",
-    accent: "gold",
     size: "sm",
+    accent: "gold",
     iconKey: "share2"
   },
   {
     slug: "tiktok-7307384268307680513",
-    title: "TikTok - publication 3",
-    summary: "Troisième lien de diffusion publique.",
-    description: "Dernier lien TikTok pour montrer plusieurs contributions d'une même famille de contenu.",
+    title: "Publication TikTok 03",
+    summary: "Une troisième vidéo publiée sur TikTok.",
+    description: "Retrouver cette publication directement sur TikTok.",
+    english: {
+      title: "TikTok publication 03",
+      summary: "A third video published on TikTok.",
+      description: "Open this publication directly on TikTok."
+    },
     category: "reseaux",
     kind: "external",
     source: "https://www.tiktok.com/@esnc_official/video/7307384268307680513?is_from_webapp=1&sender_device=pc",
     href: "https://www.tiktok.com/@esnc_official/video/7307384268307680513?is_from_webapp=1&sender_device=pc",
-    accent: "orange",
     size: "md",
+    accent: "orange",
     iconKey: "share2"
   }
 ];
@@ -242,23 +324,10 @@ export function pickCreations(creations: CreationItem[], count: number) {
 }
 
 export function formatCreationCategory(category: CreationCategory, locale: "fr" | "en") {
-  if (locale === "fr") {
-    switch (category) {
-      case "graphique":
-        return "Graphique";
-      case "audiovisuel":
-        return "Audio-visuel";
-      case "reseaux":
-        return "Reseaux";
-    }
-  }
+  const labels = {
+    fr: { graphique: "Graphisme", audiovisuel: "Audiovisuel", reseaux: "Réseaux" },
+    en: { graphique: "Graphic design", audiovisuel: "Audiovisual", reseaux: "Social media" }
+  };
 
-  switch (category) {
-    case "graphique":
-      return "Graphic";
-    case "audiovisuel":
-      return "Audiovisual";
-    case "reseaux":
-      return "Published";
-  }
+  return labels[locale][category];
 }

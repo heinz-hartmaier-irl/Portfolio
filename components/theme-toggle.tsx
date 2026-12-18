@@ -1,36 +1,28 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("theme");
-    const shouldUseDark = stored === "dark";
-    document.documentElement.classList.toggle("dark", shouldUseDark);
-    const frame = requestAnimationFrame(() => setDark(shouldUseDark));
-
-    return () => cancelAnimationFrame(frame);
+    let stored = false;
+    try { stored = window.localStorage.getItem("theme") === "dark"; } catch { stored = false; }
+    document.documentElement.classList.toggle("dark", stored);
+    const frame = window.requestAnimationFrame(() => setDark(stored));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  const toggleTheme = () => {
+  const toggle = () => {
     const next = !dark;
     document.documentElement.classList.toggle("dark", next);
-    window.localStorage.setItem("theme", next ? "dark" : "light");
+    try { window.localStorage.setItem("theme", next ? "dark" : "light"); } catch { /* Storage is optional. */ }
     setDark(next);
   };
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className={`focus-ring grid h-10 w-10 place-items-center rounded-md border border-line/30 bg-navy/80 text-text shadow-glow backdrop-blur-xl transition hover:text-rose ${className}`}
-      aria-label={dark ? "Activer le mode clair" : "Activer le mode sombre"}
-      title={dark ? "Mode clair" : "Mode sombre"}
-    >
-      {dark ? <Sun size={18} /> : <Moon size={18} />}
+    <button type="button" className="site-setting" onClick={toggle} aria-pressed={dark}>
+      {dark ? "LIGHT" : "DARK"}
     </button>
   );
 }

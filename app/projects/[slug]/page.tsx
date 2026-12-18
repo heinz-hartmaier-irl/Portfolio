@@ -1,126 +1,54 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { notFound } from "next/navigation";
-import { ExternalLink, Github } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { ImageGallery } from "@/components/image-gallery";
-import { SectionCard } from "@/components/section-card";
 import { siteContent } from "@/lib/site-content";
 import { getServerLocale } from "@/lib/server-locale";
-
-type ProjectPageProps = {
-  params: {
-    slug: string;
-  };
-};
 
 export function generateStaticParams() {
   return siteContent.fr.projects.map((project) => ({ slug: project.slug }));
 }
 
+type ProjectPageProps = { params: Promise<{ slug: string }> };
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
   const locale = await getServerLocale();
   const content = siteContent[locale];
-  const project = content.projects.find((item) => item.slug === params.slug);
-  const supportingDocuments = project?.supportingDocuments ?? project?.evaluationGrid;
-
+  const isFr = locale === "fr";
+  const project = content.projects.find((item) => item.slug === slug);
   if (!project) notFound();
+  const supportingDocuments = project.supportingDocuments ?? project.evaluationGrid ?? [];
+  const hasGithub = Boolean(project.github && /^https?:\/\//i.test(project.github));
+  const hasDemo = Boolean(project.demo && project.demo !== "#");
 
   return (
-    <PageShell eyebrow={locale === "fr" ? "Projet" : "Project"} title={project.title} description={project.description}>
-      <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-        <SectionCard className="overflow-hidden p-0">
-          <div className="relative h-72">
-            <Image src={project.image} alt="" fill className="object-cover" />
+    <PageShell eyebrow={`${isFr ? "Projet" : "Project"} / ${content.pages.projects.categories[project.category]}`} title={project.title} description={project.description}>
+      <div className="grid gap-12 lg:grid-cols-[1.15fr_.85fr]">
+        <div>
+          <div className="relative aspect-[1.45] overflow-hidden bg-line/5">
+            <Image src={project.image} alt={project.title} fill priority sizes="(max-width: 900px) 100vw, 65vw" className="object-cover" />
           </div>
-        </SectionCard>
-        <SectionCard>
-          <span className="inline-flex rounded-md bg-gold/[0.12] px-3 py-2 text-xs font-medium uppercase tracking-[0.14em] text-gold">
-            {content.pages.projects.categories[project.category]}
-          </span>
-          <h2 className="mt-4 text-2xl font-semibold text-text">
-            {locale === "fr" ? "Technologies" : "Technologies"}
-          </h2>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <span key={tech} className="rounded-md bg-gold/[0.12] px-3 py-2 text-sm text-gold">
-                {tech}
-              </span>
-            ))}
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            {hasGithub ? <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-line/35 pb-2 text-[9px] font-mono uppercase tracking-wider"><Github size={14} /> GitHub</a> : null}
+            {hasDemo ? (project.demo.startsWith("/") ? <Link href={project.demo} className="inline-flex items-center gap-2 border-b border-line/35 pb-2 text-[9px] font-mono uppercase tracking-wider">{isFr ? "Démonstration" : "Demo"}<ArrowUpRight size={14} /></Link> : <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-line/35 pb-2 text-[9px] font-mono uppercase tracking-wider">{isFr ? "Démonstration" : "Demo"}<ArrowUpRight size={14} /></a>) : null}
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={project.github}
-              className="focus-ring inline-flex items-center gap-2 rounded-md bg-navy/70 px-4 py-2 text-sm text-text hover:text-gold"
-            >
-              <Github size={16} />
-              GitHub
-            </a>
-            <Link
-              href={project.demo}
-              className="focus-ring inline-flex items-center gap-2 rounded-md bg-orange px-4 py-2 text-sm font-medium text-ink"
-            >
-              <ExternalLink size={16} />
-              {locale === "fr" ? "Démonstration" : "Demo"}
-            </Link>
-          </div>
-        </SectionCard>
-        <SectionCard>
-          <h2 className="text-2xl font-semibold text-text">
-            {locale === "fr" ? "Difficultés rencontrées" : "Challenges"}
-          </h2>
-          <ul className="mt-4 space-y-3 text-muted">
-            {project.challenges.map((challenge) => (
-              <li key={challenge} className="rounded-md border border-line/30 bg-navy/50 px-3 py-2">
-                {challenge}
-              </li>
-            ))}
-          </ul>
-        </SectionCard>
-        <SectionCard>
-          <h2 className="text-2xl font-semibold text-text">
-            {locale === "fr" ? "Résultats obtenus" : "Outcomes"}
-          </h2>
-          <ul className="mt-4 space-y-3 text-muted">
-            {project.results.map((result) => (
-              <li key={result} className="rounded-md border border-line/30 bg-navy/50 px-3 py-2">
-                {result}
-              </li>
-            ))}
-          </ul>
-        </SectionCard>
-        {project.gallery?.length ? (
-          <SectionCard className="lg:col-span-2">
-            <h2 className="text-2xl font-semibold text-text">
-              {locale === "fr" ? "Galerie du projet" : "Project gallery"}
-            </h2>
-            <div className="mt-5">
-              <ImageGallery
-                title={locale === "fr" ? "Captures du projet" : "Project screenshots"}
-                images={project.gallery}
-                locale={locale}
-              />
-            </div>
-          </SectionCard>
-        ) : null}
-        {supportingDocuments?.length ? (
-          <SectionCard className="lg:col-span-2">
-            <h2 className="text-2xl font-semibold text-text">
-              {locale === "fr" ? "Grille d'évaluation" : "Evaluation grid"}
-            </h2>
-            <div className="mt-5">
-              <ImageGallery
-                title={locale === "fr" ? "Grille d'évaluation" : "Evaluation grid"}
-                images={(supportingDocuments ?? []).map((item) => ({
-                  src: item.src,
-                  alt: item.title
-                }))}
-                locale={locale}
-              />
-            </div>
-          </SectionCard>
-        ) : null}
+        </div>
+        <aside>
+          <p className="editorial-index">{isFr ? "APERÇU DU PROJET" : "PROJECT OVERVIEW"}</p>
+          <p className="mt-4 text-sm leading-7 text-muted">{project.summary}</p>
+          <h2 className="mt-10 text-lg font-normal">{isFr ? "Technologies" : "Technologies"}</h2>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+          <section className="mt-10 border-t border-line/15 pt-6"><h2 className="text-lg font-normal">{isFr ? "Difficultés rencontrées" : "Challenges"}</h2><ul className="plain-list">{project.challenges.map((item) => <li key={item}>{item}</li>)}</ul></section>
+          <section className="mt-8 border-t border-line/15 pt-6"><h2 className="text-lg font-normal">{isFr ? "Résultats" : "Outcomes"}</h2><ul className="plain-list">{project.results.map((item) => <li key={item}>{item}</li>)}</ul></section>
+        </aside>
       </div>
+
+      {project.gallery?.length ? <section className="detail-section"><p className="editorial-index">02 / {isFr ? "GALERIE" : "GALLERY"}</p><h2>{isFr ? "Images du projet" : "Project imagery"}</h2><ImageGallery title={isFr ? "Captures du projet" : "Project screenshots"} images={project.gallery} locale={locale} /></section> : null}
+      {supportingDocuments.length ? <section className="detail-section"><p className="editorial-index">03 / {isFr ? "DOCUMENTATION" : "DOCUMENTATION"}</p><h2>{isFr ? "Documents complémentaires" : "Supporting documents"}</h2><ImageGallery title={isFr ? "Documents" : "Documents"} images={supportingDocuments.map((item) => ({ src: item.src, alt: item.title }))} locale={locale} /></section> : null}
+      <Link href="/projects" className="page-bottom-link"><ArrowLeft size={14} />{isFr ? "Retour aux projets" : "Back to projects"}</Link>
     </PageShell>
   );
 }

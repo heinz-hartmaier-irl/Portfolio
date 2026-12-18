@@ -149,7 +149,7 @@ export function BentoGrid() {
       >
         {editMode ? (
           <motion.div
-            className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-br from-gold/10 via-orange/10 to-rose/10"
+            className="pointer-events-none absolute inset-0 rounded-xl bg-line/5"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             aria-hidden="true"
@@ -195,7 +195,7 @@ export function BentoGrid() {
                 } ${editMode ? "bento-edit-card border-gold/55 ring-1 ring-gold/30" : "border-line/30"}`}
               >
                 <motion.div
-                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose via-orange to-gold opacity-90"
+                  className="absolute inset-x-0 top-0 h-1 bg-line/25 opacity-60"
                   initial={{ x: "-100%" }}
                   animate={{ x: "100%" }}
                   transition={{ duration: 4.5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
@@ -204,7 +204,7 @@ export function BentoGrid() {
                   <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gold/[0.12] blur-3xl transition group-hover:bg-orange/[0.18]" />
                 </div>
                 <motion.div
-                  className="absolute inset-x-0 top-0 z-20 h-1/2 origin-top rounded-t-lg border-b border-gold/35 bg-gradient-to-br from-gold/35 via-orange/25 to-rose/25 shadow-glow backdrop-blur-sm"
+                  className="absolute inset-x-0 top-0 z-20 h-1/2 origin-top rounded-t-lg border-b border-gold/35 bg-paper/75 backdrop-blur-sm"
                   initial={false}
                   animate={
                     isOpening

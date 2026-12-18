@@ -1,3 +1,4 @@
+// Données françaises importées depuis lib/content.ts ; ce fichier ajoute la traduction anglaise et la navigation localisée.
 import {
   BookOpen,
   BriefcaseBusiness,
@@ -6,6 +7,7 @@ import {
   GraduationCap,
   Mail,
   PanelsTopLeft,
+  Palette,
   UserRound
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -29,6 +31,7 @@ export const localeLabels: Record<Locale, string> = {
 const icons = {
   UserRound,
   PanelsTopLeft,
+  Palette,
   Code2,
   BriefcaseBusiness,
   GraduationCap,
@@ -110,19 +113,19 @@ const enBentoItems: BentoItem[] = [
 const enProjects: PortfolioProject[] = [
   {
     slug: "portfolio-bento",
-    title: "Interactive Bento portfolio",
-    summary: "A Next.js portfolio organized as a Bento-style navigation hub.",
+    title: "Interactive creative portfolio",
+    summary: "A creative portfolio combining web development, visual work and interactive experiences.",
     description:
       "A personal interface built to stay interactive, responsive and maintainable with centralized content, restrained motion and dedicated pages.",
     technologies: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
     challenges: [
-      "Keep a randomized grid readable",
-      "Preserve good performance under interaction",
-      "Make content easy to update"
+      "Build a clear and responsive visual experience",
+      "Add light interactions without harming performance",
+      "Keep project content easy to maintain"
     ],
-    results: ["Clear navigation", "Deployable on Vercel", "Scalable architecture"],
-    github: "https://portfolio-heinz-hartmaier.vercel.app/",
-    demo: "/",
+    results: ["Consistent creative identity", "Dedicated project pages", "Scalable Next.js foundation"],
+    github: "https://github.com/heinz-hartmaier-irl/Portfolio",
+    demo: "",
     image: "/project-placeholder.svg",
     category: "web" as ProjectCategory
   },
@@ -139,8 +142,8 @@ const enProjects: PortfolioProject[] = [
       "Improve mobile readability"
     ],
     results: ["Interactive map", "Dynamic filters", "Tablet-friendly UI"],
-    github: "https://lavitibeaune.com/mobile",
-    demo: "#",
+    github: "",
+    demo: "https://lavitibeaune.com/mobile",
     image: "/assets/projects/carte/figma.png",
     gallery: [
       {
@@ -176,8 +179,8 @@ const enProjects: PortfolioProject[] = [
       "Present gameplay through clear screenshots"
     ],
     results: ["Playable prototype", "Integrated interface", "Documented project with screenshots"],
-    github: "https://github.com/",
-    demo: "#",
+    github: "",
+    demo: "",
     image: "/assets/projects/unity/screenshot.png",
     gallery: [
       {
@@ -244,6 +247,7 @@ export const siteContent = {
     navigation: [
       { href: "/about", label: "À propos", icon: icons.UserRound },
       { href: "/projects", label: "Projets", icon: icons.PanelsTopLeft },
+      { href: "/creations-graphiques", label: "Créations", icon: icons.Palette },
       { href: "/skills", label: "Compétences", icon: icons.Code2 },
       { href: "/experience", label: "Expériences", icon: icons.BriefcaseBusiness },
       { href: "/education", label: "Formation", icon: icons.BookOpen },
@@ -258,7 +262,7 @@ export const siteContent = {
       home: {
         title: "Portfolio - Heinz Hartmaier",
         description:
-          "Portfolio personnel interactif en Bento Grid pour présenter projets, compétences, expériences, formation, CV et contact."
+          "Portfolio créatif présentant des projets web, des créations visuelles, des compétences et des expériences."
       },
       about: {
         title: "À propos",
@@ -359,6 +363,7 @@ export const siteContent = {
     navigation: [
       { href: "/about", label: "About", icon: icons.UserRound },
       { href: "/projects", label: "Projects", icon: icons.PanelsTopLeft },
+      { href: "/creations-graphiques", label: "Visual work", icon: icons.Palette },
       { href: "/skills", label: "Skills", icon: icons.Code2 },
       { href: "/experience", label: "Experience", icon: icons.BriefcaseBusiness },
       { href: "/education", label: "Education", icon: icons.BookOpen },
@@ -373,7 +378,7 @@ export const siteContent = {
       home: {
         title: "Portfolio - Heinz Hartmaier",
         description:
-          "An interactive Bento Grid portfolio to present projects, skills, experience, education, CV and contact."
+          "A creative digital portfolio presenting web projects, visual work, skills and experience."
       },
       about: {
         title: "About",

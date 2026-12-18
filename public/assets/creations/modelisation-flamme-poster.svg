@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Modélisation et animation d'une flamme</title>
+  <desc id="desc">Illustration abstraite minimaliste créée comme affiche de présentation du projet vidéo.</desc>
+  <rect width="1200" height="760" fill="#f3f2ee"/>
+  <path d="M0 620H1200" stroke="#cfd3cc" stroke-width="2"/>
+  <path d="M596 590c-88-72-111-159-62-246 27-48 61-82 68-157 75 82 137 160 110 256-13 48-49 90-116 147Z" fill="#d5d9d1" stroke="#7c8f89" stroke-width="5"/>
+  <path d="M600 565c-48-51-59-99-31-150 17-31 34-48 41-89 45 52 73 97 55 151-11 34-34 61-65 88Z" fill="#e8e9e3" stroke="#9aa79d" stroke-width="4"/>
+  <path d="M140 150h105M140 176h64M956 150h105M996 176h65" stroke="#aab3ab" stroke-width="3"/>
+  <circle cx="600" cy="385" r="250" fill="none" stroke="#d7dbd4" stroke-width="2" stroke-dasharray="3 12"/>
+  <text x="72" y="90" fill="#68766f" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="7">ÉTUDE 3D / ANIMATION</text>
+  <text x="72" y="700" fill="#28302c" font-family="Arial, Helvetica, sans-serif" font-size="32" letter-spacing="1">MODÉLISATION D'UNE FLAMME</text>
+  <text x="1128" y="700" text-anchor="end" fill="#68766f" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4">VIDÉO</text>
+</svg>

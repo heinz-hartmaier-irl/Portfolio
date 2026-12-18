@@ -8,7 +8,7 @@ export function LoadingScreen() {
         <div className="h-10 w-full max-w-xl rounded-md bg-navy/70" />
         <div className="mt-4 h-5 w-full max-w-2xl rounded-md bg-navy/60" />
         <div className="relative mt-6 h-1.5 w-full max-w-lg overflow-hidden rounded-full bg-navy/70">
-          <span className="loading-sheen absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-gold to-transparent" />
+          <span className="loading-sheen absolute inset-y-0 left-0 w-1/3 rounded-full bg-line/25" />
         </div>
       </div>
 

@@ -20,134 +20,68 @@ export type GitHubStarredRepo = {
   owner: GitHubOwner;
 };
 
-export type CatalogProjectSource = "portfolio" | "github-star";
-
-export type CatalogProject = {
-  id: string;
-  title: string;
-  summary: string;
-  description: string;
-  category: ProjectCategory;
-  source: CatalogProjectSource;
-  href: string;
-  image?: string;
-  imageAlt?: string;
-  technologies: string[];
-  github?: string;
-  demo?: string;
-  ownedByProfile?: boolean;
-};
-
 const WEB_KEYWORDS = [
-  "web",
-  "website",
-  "frontend",
-  "front-end",
-  "react",
-  "next",
-  "html",
-  "css",
-  "javascript",
-  "typescript",
-  "api",
-  "portfolio",
-  "pokedex",
-  "gestion"
+  "web", "website", "frontend", "front-end", "react", "next", "html", "css",
+  "javascript", "typescript", "api", "portfolio", "pokedex", "gestion"
 ];
-
 const AUDIOVISUAL_KEYWORDS = [
-  "audio",
-  "audiovis",
-  "video",
-  "motion",
-  "unity",
-  "3d",
-  "blender",
-  "after effects",
-  "premiere",
-  "sound",
-  "music",
-  "montage"
+  "audio", "audiovis", "video", "motion", "unity", "3d", "blender",
+  "after effects", "premiere", "sound", "music", "montage"
 ];
-
 const GRAPHIC_KEYWORDS = [
-  "graphic",
-  "graphique",
-  "design",
-  "ui",
-  "ux",
-  "illustration",
-  "illustrator",
-  "photoshop",
-  "logo",
-  "brand",
-  "visual"
+  "graphic", "graphique", "design", "ui", "ux", "illustration", "illustrator",
+  "photoshop", "logo", "brand", "visual"
 ];
-
-function normalize(value: string | null | undefined) {
-  return (value ?? "").toLowerCase();
-}
 
 function compileSearchSpace(repo: GitHubStarredRepo) {
-  return [
-    repo.full_name,
-    repo.name,
-    repo.description ?? "",
-    repo.language ?? "",
-    ...(repo.topics ?? [])
-  ]
+  return [repo.full_name, repo.name, repo.description ?? "", repo.language ?? "", ...(repo.topics ?? [])]
     .join(" ")
     .toLowerCase();
 }
 
-export function classifyStarredRepo(repo: GitHubStarredRepo): ProjectCategory {
+export function classifyStarredRepo(repo: GitHubStarredRepo): ProjectCategory | null {
   const searchSpace = compileSearchSpace(repo);
-
-  if (GRAPHIC_KEYWORDS.some((keyword) => searchSpace.includes(keyword))) {
-    return "graphique";
-  }
-
-  if (AUDIOVISUAL_KEYWORDS.some((keyword) => searchSpace.includes(keyword))) {
-    return "audiovisuel";
-  }
-
-  if (WEB_KEYWORDS.some((keyword) => searchSpace.includes(keyword))) {
-    return "web";
-  }
-
-  return repo.language && normalize(repo.language) === "markdown" ? "web" : "web";
+  if (GRAPHIC_KEYWORDS.some((keyword) => searchSpace.includes(keyword))) return "graphique";
+  if (AUDIOVISUAL_KEYWORDS.some((keyword) => searchSpace.includes(keyword))) return "audiovisuel";
+  if (WEB_KEYWORDS.some((keyword) => searchSpace.includes(keyword))) return "web";
+  return null;
 }
 
-export function summarizeStarredRepo(repo: GitHubStarredRepo, category: ProjectCategory) {
-  if (repo.description) return repo.description;
-
-  switch (category) {
-    case "audiovisuel":
-      return "Dépôt orienté image, animation ou expérience multimédia.";
-    case "graphique":
-      return "Création visuelle ou prototype centré sur le rendu graphique.";
-    default:
-      return "Projet public classé automatiquement dans le pôle web.";
-  }
-}
-
-export async function fetchStarredRepositories(username = GITHUB_USERNAME) {
-  const response = await fetch(
-    `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100`,
-    {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "User-Agent": "portfolio-bento"
-      },
-      cache: "no-store"
-    }
+function isGitHubStarredRepo(value: unknown): value is GitHubStarredRepo {
+  if (!value || typeof value !== "object") return false;
+  const repo = value as Record<string, unknown>;
+  const owner = repo.owner;
+  if (!owner || typeof owner !== "object") return false;
+  const ownerRecord = owner as Record<string, unknown>;
+  return (
+    typeof repo.id === "number" &&
+    typeof repo.name === "string" &&
+    typeof repo.full_name === "string" &&
+    typeof repo.html_url === "string" &&
+    typeof ownerRecord.login === "string" &&
+    typeof ownerRecord.avatar_url === "string" &&
+    typeof ownerRecord.html_url === "string"
   );
-
-  if (!response.ok) return [];
-
-  const payload = (await response.json()) as unknown;
-  if (!Array.isArray(payload)) return [];
-
-  return payload as GitHubStarredRepo[];
 }
 
+export async function fetchStarredRepositories(username = GITHUB_USERNAME): Promise<GitHubStarredRepo[]> {
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100&page=1`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "heinz-portfolio"
+        },
+        next: { revalidate: 3600 }
+      }
+    );
+
+    if (!response.ok) return [];
+    const payload: unknown = await response.json();
+    if (!Array.isArray(payload)) return [];
+    return payload.filter(isGitHubStarredRepo);
+  } catch {
+    return [];
+  }
+}
